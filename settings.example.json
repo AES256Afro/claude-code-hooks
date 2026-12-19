@@ -1,0 +1,55 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$HOME/Notes/ProjectVault/99 - System/vault_hook.py\" session-start"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$HOME/Notes/ProjectVault/99 - System/vault_hook.py\" stop"
+          },
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$HOME/Notes/ProjectVault/99 - System/slop_check.py\" stop"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write|Edit|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$HOME/Notes/ProjectVault/99 - System/slop_check.py\" write"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "timeout": 10,
+            "command": "python3 \"$HOME/Notes/ProjectVault/99 - System/slop_check.py\" bash"
+          }
+        ]
+      }
+    ]
+  }
+}
